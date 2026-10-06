@@ -57,11 +57,12 @@ const ClientDetail = ({ client, onClose }) => {
 
     const phone = liveClient.whatsapp || liveClient.telefone || '';
     const hasWhatsApp = phone && phone !== '(00) 00000-0000';
-    const clientName = liveClient.nome || '';
+    const clientName = (liveClient.nome || '').trim();
+    const cleanClientLower = clientName.toLowerCase();
 
-    // Base vendas deste cliente (case-insensitive match)
+    // Base vendas deste cliente (case-insensitive & trimmed match)
     const baseClientSales = vendas.filter(v =>
-        v.cliente && clientName && v.cliente.toLowerCase() === clientName.toLowerCase()
+        v.cliente && cleanClientLower && v.cliente.trim().toLowerCase() === cleanClientLower
     );
 
     const getBaseProdutoDesc = (desc) => {
@@ -108,7 +109,7 @@ const ClientDetail = ({ client, onClose }) => {
 
     // Filtros e Totais para Saldos Recebidos
     const clientSaldos = saldos ? saldos.filter(s =>
-        s.cliente && clientName && s.cliente.toLowerCase() === clientName.toLowerCase()
+        s.cliente && cleanClientLower && s.cliente.trim().toLowerCase() === cleanClientLower
     ) : [];
     const totalClientSaldos = clientSaldos.reduce((acc, s) => acc + parseCurrency(s.valor), 0);
     const totalVendasPendentes = baseClientSales.filter(v => v.status !== 'Pago').reduce((acc, v) => acc + parseCurrency(v.total), 0);
@@ -117,7 +118,7 @@ const ClientDetail = ({ client, onClose }) => {
     // Todas as vendas para vincular (filtrável por busca)
     const allSalesForLinking = vendas.filter(v =>
         // Excluir vendas já deste cliente
-        !(v.cliente && clientName && v.cliente.toLowerCase() === clientName.toLowerCase())
+        !(v.cliente && cleanClientLower && v.cliente.trim().toLowerCase() === cleanClientLower)
     ).filter(v =>
         !searchUnlinked ||
         (v.produtoDesc || '').toLowerCase().includes(searchUnlinked.toLowerCase()) ||

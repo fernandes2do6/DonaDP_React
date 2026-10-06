@@ -4,7 +4,7 @@ import { addDoc, collection, setDoc, doc, getDocs, query, where } from 'firebase
 import { db } from '../services/firebase';
 
 const ClientForm = ({ clientToEdit, onClose }) => {
-    const { financeiro } = useData();
+    const { financeiro, clientes } = useData();
     const [formData, setFormData] = useState({ 
         nome: '', 
         whatsapp: '', 
@@ -16,10 +16,10 @@ const ClientForm = ({ clientToEdit, onClose }) => {
     useEffect(() => {
         if (clientToEdit) {
             setFormData({
-                nome: clientToEdit.nome || '',
+                nome: (clientToEdit.nome || '').trim(),
                 whatsapp: clientToEdit.whatsapp || clientToEdit.telefone || '',
                 endereco: clientToEdit.endereco || '',
-                observacoes: clientToEdit.observacoes || ''
+                observacoes: (clientToEdit.observacoes && clientToEdit.observacoes !== 'undefined') ? clientToEdit.observacoes : ''
             });
         }
     }, [clientToEdit]);
@@ -41,9 +41,18 @@ const ClientForm = ({ clientToEdit, onClose }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const cleanName = formData.nome?.trim();
+        const cleanName = formData.nome?.trim().replace(/\s+/g, ' ');
         if (!cleanName || cleanName.length < 2) {
             alert("Por favor, preencha o Nome Completo do cliente!");
+            return;
+        }
+
+        // Duplicate check
+        const existing = (clientes || []).find(c =>
+            c.nome && c.nome.trim().toLowerCase() === cleanName.toLowerCase() && (!clientToEdit || c.id !== clientToEdit.id)
+        );
+        if (existing) {
+            alert(`Já existe um cliente cadastrado com o nome "${existing.nome.trim()}".`);
             return;
         }
 
@@ -57,22 +66,36 @@ const ClientForm = ({ clientToEdit, onClose }) => {
             };
 
             if (clientToEdit) {
-                const oldName = clientToEdit.nome;
+                const oldName = (clientToEdit.nome || '').trim();
                 const newName = cleanName;
                 await setDoc(doc(db, "clientes", clientToEdit.id), payload, { merge: true });
 
-                if (oldName && oldName !== newName) {
-                    const salesQuery = query(collection(db, "vendas"), where("cliente", "==", oldName));
-                    const salesSnapshot = await getDocs(salesQuery);
-                    salesSnapshot.forEach(async (docSnap) => {
-                        await setDoc(doc(db, "vendas", docSnap.id), { cliente: newName }, { merge: true });
+                if (oldName && oldName.toLowerCase() !== newName.toLowerCase()) {
+                    const salesSnap = await getDocs(collection(db, "vendas"));
+                    const matchingSales = salesSnap.docs.filter(d => {
+                        const cName = d.data().cliente;
+                        return cName && cName.trim().toLowerCase() === oldName.toLowerCase();
                     });
+                    for (const docSnap of matchingSales) {
+                        await setDoc(doc(db, "vendas", docSnap.id), { cliente: newName }, { merge: true });
+                    }
+
+                    const saldosSnap = await getDocs(collection(db, "saldos_recebidos"));
+                    const matchingSaldos = saldosSnap.docs.filter(d => {
+                        const cName = d.data().cliente;
+                        return cName && cName.trim().toLowerCase() === oldName.toLowerCase();
+                    });
+                    for (const docSnap of matchingSaldos) {
+                        await setDoc(doc(db, "saldos_recebidos", docSnap.id), { cliente: newName }, { merge: true });
+                    }
 
                     const safeFinanceiro = Array.isArray(financeiro) ? financeiro : [];
-                    const relevantFin = safeFinanceiro.filter(f => f && f.ref && f.ref.includes(oldName));
+                    const relevantFin = safeFinanceiro.filter(f => f && f.ref && f.ref.toLowerCase().includes(oldName.toLowerCase()));
                     for (const fin of relevantFin) {
-                        const newRef = fin.ref.replace(oldName, newName);
-                        await setDoc(doc(db, "financeiro", fin.id), { ref: newRef }, { merge: true });
+                        const regex = new RegExp(oldName, 'gi');
+                        const newRef = fin.ref.replace(regex, newName);
+                        const newDesc = fin.descricao ? fin.descricao.replace(regex, newName) : fin.descricao;
+                        await setDoc(doc(db, "financeiro", fin.id), { ref: newRef, ...(newDesc ? { descricao: newDesc } : {}) }, { merge: true });
                     }
                 }
                 alert("Cliente atualizado com sucesso!");

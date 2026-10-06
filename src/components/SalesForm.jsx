@@ -34,7 +34,7 @@ const SalesForm = ({ saleToEdit, onClose, defaultClient }) => {
     // ── STATE ──────────────────────────────────────────────────────────────
     const [formData, setFormData] = useState({
         tipo: 'Venda',
-        cliente: defaultClient || '',
+        cliente: (defaultClient || '').trim(),
         produtoId: '',
         produtoDesc: '',
         marca: 'Natura',
@@ -137,7 +137,8 @@ const SalesForm = ({ saleToEdit, onClose, defaultClient }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         
-        const clientName = formData.cliente?.trim();
+        const rawClient = formData.cliente || '';
+        const clientName = rawClient.trim().replace(/\s+/g, ' ');
         if (!clientName) {
             alert(formData.tipo === 'PGO' ? "Digite um nome para o Pagamento!" : "Por favor, informe ou selecione o Cliente!");
             return;
@@ -156,7 +157,31 @@ const SalesForm = ({ saleToEdit, onClose, defaultClient }) => {
 
         setSubmitting(true);
         try {
-            const payload = { ...formData, cliente: clientName };
+            let canonicalClientName = clientName;
+
+            // Auto-cadastrar novo cliente se não existir
+            if (formData.tipo !== 'PGO') {
+                const matchedClient = (clientes || []).find(c =>
+                    c.nome && c.nome.trim().toLowerCase() === clientName.toLowerCase()
+                );
+                if (matchedClient) {
+                    canonicalClientName = matchedClient.nome.trim();
+                } else {
+                    try {
+                        await addDoc(collection(db, 'clientes'), {
+                            nome: clientName,
+                            whatsapp: '(00) 00000-0000',
+                            endereco: '',
+                            saldo: 'R$ 0,00',
+                            timestamp: Date.now()
+                        });
+                    } catch (cErr) {
+                        console.warn("Auto-create client notice:", cErr);
+                    }
+                }
+            }
+
+            const payload = { ...formData, cliente: canonicalClientName };
 
             // Se status for Pago e dataPago não estiver preenchida, usa data atual
             if (payload.status === 'Pago' && !payload.dataPago) {
@@ -173,24 +198,6 @@ const SalesForm = ({ saleToEdit, onClose, defaultClient }) => {
                 payload.parcelas = '';
                 if (!payload.produtoDesc) {
                     payload.produtoDesc = 'Agrupamento / Pagamento';
-                }
-            }
-
-            // Auto-cadastrar novo cliente se não existir
-            if (payload.tipo !== 'PGO') {
-                const clientExists = (clientes || []).some(c => c.nome && c.nome.toLowerCase() === clientName.toLowerCase());
-                if (!clientExists) {
-                    try {
-                        await addDoc(collection(db, 'clientes'), {
-                            nome: clientName,
-                            whatsapp: '(00) 00000-0000',
-                            endereco: '',
-                            saldo: 'R$ 0,00',
-                            timestamp: Date.now()
-                        });
-                    } catch (cErr) {
-                        console.warn("Auto-create client notice:", cErr);
-                    }
                 }
             }
 
@@ -306,9 +313,12 @@ const SalesForm = ({ saleToEdit, onClose, defaultClient }) => {
                         onChange={(e) => handleChange('cliente', e.target.value)} 
                         className={inputClass} 
                         placeholder={formData.tipo === 'PGO' ? "Ex: Fornecedor Natura..." : "Selecione ou digite novo..."} 
+                        autoComplete="off"
                     />
                     <datalist id="clientesList">
-                        {clientes.map(c => <option key={c.id} value={c.nome} />)}
+                        {Array.from(new Set((clientes || []).map(c => c.nome?.trim()).filter(Boolean)))
+                            .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }))
+                            .map(nome => <option key={nome} value={nome} />)}
                     </datalist>
                 </div>
             </div>

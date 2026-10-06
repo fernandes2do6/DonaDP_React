@@ -96,7 +96,8 @@ const Dashboard = () => {
 
     const handleViewClient = (clientName) => {
         if (!clientName) return;
-        const cObj = clientes.find(c => c.nome?.toLowerCase() === clientName.toLowerCase()) || { nome: clientName };
+        const clean = clientName.trim().toLowerCase();
+        const cObj = (clientes || []).find(c => c.nome && c.nome.trim().toLowerCase() === clean) || { nome: clientName.trim() };
         setViewingClient(cObj);
     };
 
@@ -131,7 +132,8 @@ const Dashboard = () => {
     const brandLabel = selectedBrands.length > 0 ? ` (${selectedBrands.join(', ')})` : '';
 
     const mapPaymentInfo = (v) => {
-        const client = (clientes || []).find(c => c.nome && v.cliente && c.nome.toLowerCase() === v.cliente.toLowerCase());
+        const clean = (v.cliente || '').trim().toLowerCase();
+        const client = (clientes || []).find(c => c.nome && c.nome.trim().toLowerCase() === clean);
         return {
             ...v,
             whatsapp: client ? (client.whatsapp || client.telefone) : null

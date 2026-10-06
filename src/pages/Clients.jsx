@@ -19,7 +19,7 @@ const Clients = () => {
 
     const safeClients = Array.isArray(clientes) ? clientes : [];
     const filteredClients = safeClients.filter(c =>
-        c.nome && c.nome.toLowerCase().includes(searchTerm.toLowerCase())
+        c.nome && c.nome.trim().toLowerCase().includes(searchTerm.trim().toLowerCase())
     );
 
     const sortedClients = [...filteredClients].sort((a, b) => {

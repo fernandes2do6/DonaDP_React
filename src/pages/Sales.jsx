@@ -490,11 +490,12 @@ const Sales = () => {
                                         onClick={(e) => {
                                             if (sale.tipo !== 'PGO') {
                                                 e.stopPropagation();
-                                                const clientObj = clientes?.find(c => c.nome === sale.cliente);
+                                                const cleanSaleClient = (sale.cliente || '').trim().toLowerCase();
+                                                const clientObj = clientes?.find(c => c.nome && c.nome.trim().toLowerCase() === cleanSaleClient);
                                                 if (clientObj) {
                                                     setViewingClient(clientObj);
                                                 } else {
-                                                    setViewingClient({ nome: sale.cliente });
+                                                    setViewingClient({ nome: (sale.cliente || '').trim() });
                                                 }
                                             }
                                         }}
@@ -562,7 +563,8 @@ const Sales = () => {
                                     </button>
                                     <button
                                         onClick={() => {
-                                            const clientObj = (clientes || []).find(c => c.nome && sale.cliente && c.nome.toLowerCase() === sale.cliente.toLowerCase());
+                                            const cleanSaleClient = (sale.cliente || '').trim().toLowerCase();
+                                            const clientObj = (clientes || []).find(c => c.nome && c.nome.trim().toLowerCase() === cleanSaleClient);
                                             const phone = clientObj ? (clientObj.whatsapp || clientObj.telefone || '').replace(/\D/g, '') : '';
                                             const msgText = generateBillingMessage({
                                                 cliente: sale.cliente,
