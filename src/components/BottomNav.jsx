@@ -29,7 +29,7 @@ const BottomNav = () => {
                         }}
                         className={`flex flex-col items-center justify-center w-full h-full transition-all duration-300 ${isActive ? 'text-brand-orange' : 'text-light-muted hover:text-dark-text'}`}
                     >
-                        <div className={`text-2xl mb-1 transition-transform duration-300 ${isActive ? '-translate-y-1 scale-110 drop-shadow-[0_0_10px_rgba(139,92,246,0.5)]' : ''}`}>
+                        <div className={`text-2xl mb-1 transition-transform duration-300 ${isActive ? '-translate-y-1 scale-110 drop-shadow-[0_0_10px_rgba(212,36,38,0.45)]' : ''}`}>
                             <Icon weight={isActive ? 'fill' : 'regular'} />
                         </div>
                         <span className={`text-[9px] font-medium whitespace-nowrap ${isActive ? 'opacity-100' : 'opacity-60'}`}>

@@ -292,7 +292,7 @@ const Sales = () => {
                 <div className="grid grid-cols-1 gap-4 px-4 max-w-sm mx-auto">
                     <button
                         onClick={() => navigateToModule('vendas')}
-                        className="group flex flex-col items-center justify-center p-8 rounded-3xl bg-light-surface border border-brand-orange/20 hover:border-brand-orange transition-all hover:bg-brand-orange/5 shadow-lg relative overflow-hidden active:scale-95"
+                        className="group flex flex-col items-center justify-center p-8 rounded-3xl bg-light-surface border border-brand-orange/20 hover:border-brand-orange transition-all hover:bg-brand-orange/5 shadow-lg relative overflow-hidden active:scale-95 cursor-pointer"
                     >
                         <div className="absolute inset-0 bg-brand-orange/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="w-16 h-16 rounded-2xl bg-brand-orange/20 flex items-center justify-center mb-4 text-brand-orange group-hover:scale-110 transition-transform">
@@ -304,7 +304,7 @@ const Sales = () => {
 
                     <button
                         onClick={() => navigateToModule('pgos')}
-                        className="group flex flex-col items-center justify-center p-8 rounded-3xl bg-light-surface border border-brand-green/20 hover:border-brand-green transition-all hover:bg-brand-green/5 shadow-lg relative overflow-hidden active:scale-95"
+                        className="group flex flex-col items-center justify-center p-8 rounded-3xl bg-light-surface border border-brand-green/20 hover:border-brand-green transition-all hover:bg-brand-green/5 shadow-lg relative overflow-hidden active:scale-95 cursor-pointer"
                     >
                         <div className="absolute inset-0 bg-brand-green/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="w-16 h-16 rounded-2xl bg-brand-green/20 flex items-center justify-center mb-4 text-brand-green group-hover:scale-110 transition-transform">

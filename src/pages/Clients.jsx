@@ -75,8 +75,8 @@ const Clients = () => {
 
     return (
         <div className="pb-24 space-y-4">
-            {/* Header / Search + Sorting Filters */}
-            <div className="sticky top-0 z-40 bg-light-bg/95 backdrop-blur-sm pt-2 pb-2 space-y-2.5">
+            {/* Header / Search + Sorting Filters (rola por baixo do cabeçalho principal, igual ao Início) */}
+            <div className="pt-1 pb-2 space-y-2.5">
                 <div className="flex items-center gap-2">
                     <div className="relative flex-1">
                         <MagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 text-light-muted" size={18} />
@@ -142,8 +142,8 @@ const Clients = () => {
                             key={client.id}
                             onClick={() => toggleSelection(client.id)}
                             className={`relative !p-4 border transition-all duration-300 transform flex justify-between items-center cursor-pointer ${isSelected
-                                ? 'border-brand-orange bg-brand-orange/40 shadow-[0_20px_40px_rgba(139,92,246,0.5)] -translate-y-2 scale-[1.02] z-10 ring-2 ring-brand-orange/60'
-                                : 'border-white/5 hover:border-brand-brown/20 opacity-70 scale-95 grayscale-[0.3]'}`}
+                                ? 'border-brand-orange bg-brand-orange/25 shadow-[0_12px_25px_rgba(212,36,38,0.25)] -translate-y-1 scale-[1.01] z-10 ring-2 ring-brand-orange/60'
+                                : 'border-brand-brown/15 hover:border-brand-brown/30'}`}
                         >
                             {/* Info do Cliente */}
                             <div className="flex items-center gap-3 min-w-0">

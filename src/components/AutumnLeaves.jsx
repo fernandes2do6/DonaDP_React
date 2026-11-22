@@ -4,15 +4,16 @@ const AutumnLeaves = () => {
     const [leaves, setLeaves] = useState([]);
 
     useEffect(() => {
-        // Generate random leaves
+        // Generate random Christmas particles
+        const christmasIcons = ['❄️', '🎄', '✨', '🎅'];
         const newLeaves = Array.from({ length: 15 }).map((_, i) => ({
             id: i,
             left: `${Math.random() * 100}%`,
             animationDuration: `${10 + Math.random() * 15}s`,
             animationDelay: `${Math.random() * 10}s`,
-            opacity: 0.3 + Math.random() * 0.5,
-            size: `${20 + Math.random() * 20}px`,
-            type: Math.random() > 0.5 ? '🍁' : '🍂',
+            opacity: 0.25 + Math.random() * 0.45,
+            size: `${16 + Math.random() * 16}px`,
+            type: christmasIcons[i % christmasIcons.length],
             rotation: Math.random() * 360,
         }));
         setLeaves(newLeaves);

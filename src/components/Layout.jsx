@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import BottomNav from './BottomNav';
 import AutumnLeaves from './AutumnLeaves';
+import TopBarChristmasLights from './ChristmasLightsWrapper';
 import ChatPanel from './chat/ChatPanel';
 import Modal from './Modal';
 import SalesForm from './SalesForm';
@@ -61,15 +62,20 @@ const Layout = ({ children }) => {
     return (
         <div className="min-h-screen bg-light-bg text-dark-text pb-24 font-sans relative">
             <AutumnLeaves />
-            {/* Header com Botão Menu e Botão do Chat Assistente */}
-            <header className="fixed top-0 left-0 right-0 h-16 bg-light-bg/80 backdrop-blur-md border-b border-brand-brown/30/30 flex justify-between items-center px-6 z-40">
-                <h1 className="text-xl font-bold bg-gradient-to-r from-brand-orange to-brand-yellow bg-clip-text text-transparent">
-                    Dona D&P
-                </h1>
-                <div className="flex items-center gap-2">
+            {/* Header Fixo no Topo com Fios de Pisca-Pisca em toda a barra */}
+            <header className="fixed top-0 left-0 right-0 h-16 bg-light-bg/95 backdrop-blur-md border-b border-brand-brown/30 flex justify-between items-center px-5 z-40 shadow-xs overflow-visible">
+                {/* Fios de Pisca-Pisca apoiados de cima para baixo em toda a extensão da barra superior */}
+                <TopBarChristmasLights currentPath={location.pathname} />
+
+                <div className="relative z-20 flex items-center gap-2.5">
+                    <h1 className="text-xl font-extrabold bg-gradient-to-r from-brand-orange via-brand-green to-brand-yellow bg-clip-text text-transparent">
+                        Dona D&P
+                    </h1>
+                </div>
+                <div className="relative z-20 flex items-center gap-2">
                     <button
                         onClick={() => setChatOpen(true)}
-                        className="p-2 px-3 rounded-xl bg-gradient-to-r from-brand-orange to-brand-yellow text-white shadow-md shadow-brand-orange/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+                        className="p-2 px-3 rounded-xl bg-gradient-to-r from-brand-orange to-brand-green text-white shadow-md shadow-brand-orange/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
                         title="Abrir Assistente Inteligente"
                     >
                         <Sparkle size={18} weight="fill" />
@@ -106,7 +112,7 @@ const Layout = ({ children }) => {
                                 <button
                                     key={i}
                                     onClick={() => { opt.action(); setMenuOpen(false); }}
-                                    className="flex flex-col items-center gap-3 p-5 rounded-2xl bg-light-bg border border-brand-brown/30/50 text-center hover:border-brand-orange/50 transition-all active:scale-95 cursor-pointer"
+                                    className="flex flex-col items-center gap-3 p-5 rounded-2xl bg-light-bg border border-brand-brown/30 text-center hover:border-brand-orange/50 transition-all active:scale-95 cursor-pointer"
                                 >
                                     <span className="text-brand-orange">{opt.icon}</span>
                                     <span className="text-sm font-medium text-dark-text">{opt.label}</span>
@@ -117,15 +123,15 @@ const Layout = ({ children }) => {
                 </div>
             )}
 
-            {/* Espaçamento para o Header fixo */}
-            <main className="w-full max-w-md mx-auto md:max-w-lg lg:max-w-2xl px-4 pt-20">
+            {/* Espaçamento para o Header fixo (z-10 garante que todo o conteúdo role por baixo do header z-40) */}
+            <main className="relative z-10 w-full max-w-md mx-auto md:max-w-lg lg:max-w-2xl px-4 pt-20">
                 {children}
             </main>
 
             {/* Botão Flutuante (FAB) Contextual por Aba */}
             <button
                 onClick={() => setActiveModal(fabConfig.type)}
-                className="fixed bottom-24 right-5 z-40 h-13 px-4 rounded-full bg-gradient-to-r from-brand-orange to-brand-yellow text-white shadow-xl shadow-brand-orange/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group font-semibold text-sm cursor-pointer"
+                className="fixed bottom-24 right-5 z-40 h-13 px-4 rounded-full bg-gradient-to-r from-brand-orange to-brand-green text-white shadow-xl shadow-brand-orange/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group font-semibold text-sm cursor-pointer"
                 title={fabConfig.label}
             >
                 <Plus size={22} weight="bold" className="group-hover:rotate-90 transition-transform duration-200" />

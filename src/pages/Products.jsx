@@ -277,8 +277,8 @@ const Products = () => {
 
     return (
         <div className="pb-24 space-y-4">
-            {/* Header / Tabs */}
-            <div className="sticky top-0 z-40 bg-light-bg/95 backdrop-blur-sm pt-2 pb-2">
+            {/* Header / Tabs (rola por baixo do cabeçalho principal, igual ao Início) */}
+            <div className="pt-1 pb-2">
                 <h2 className="text-lg font-bold text-light-text mb-3">Marcas / Ciclos</h2>
 
                 {/* Brand Tabs */}
@@ -333,7 +333,7 @@ const Products = () => {
                         {/* Brand Header */}
                         <button
                             onClick={() => toggleBrand(brand)}
-                            className={`w-full flex items-center justify-between p-4 rounded-2xl border ${colors.border} ${colors.bg} transition-all`}
+                            className={`w-full flex items-center justify-between p-4 rounded-2xl border ${colors.border} ${colors.bg} transition-all cursor-pointer`}
                         >
                             <div className="flex items-center gap-3">
                                 <div className={`w-3 h-3 rounded-full ${colors.dot} flex-shrink-0`} />

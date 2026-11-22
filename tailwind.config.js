@@ -8,17 +8,17 @@ export default {
         extend: {
             colors: {
                 light: {
-                    bg: '#FAF9F6',
+                    bg: '#F7FAF8',
                     surface: '#FFFFFF',
-                    text: '#43302B',
-                    muted: '#8C7A6B',
-                    border: '#E5E0D8'
+                    text: '#162A1E',
+                    muted: '#536B5C',
+                    border: '#D5E3DA'
                 },
                 brand: {
-                    orange: '#EA580C',
-                    yellow: '#EAB308',
-                    brown: '#78350F',
-                    green: '#10B981'
+                    orange: '#D42426',
+                    yellow: '#D97706',
+                    brown: '#14532D',
+                    green: '#15803D'
                 }
             },
             fontFamily: {

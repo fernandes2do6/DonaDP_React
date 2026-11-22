@@ -4,10 +4,10 @@ import { Pie } from 'react-chartjs-2';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const brandColors = {
-    'Natura': '#EA580C',    // Orange
-    'Avon': '#EAB308',      // Yellow
-    'Boticário': '#78350F', // Brown
-    'Eudora': '#D97706'     // Amber
+    'Natura': '#D42426',    // Christmas Red
+    'Avon': '#EAB308',      // Christmas Gold
+    'Boticário': '#15803D', // Christmas Pine Green
+    'Eudora': '#B91C1C'     // Deep Crimson
 };
 
 const BrandPieChart = ({ data, onBrandClick, selectedBrands = [] }) => {

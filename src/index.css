@@ -2,17 +2,18 @@
 @import "tailwindcss";
 
 @theme {
-  /* Light palette */
-  --color-light-bg: #FAF9F6;
+  /* Christmas Light palette (Neve & Pinheiro) */
+  --color-light-bg: #F7FAF8;
   --color-light-surface: #FFFFFF;
-  --color-light-text: #43302B;
-  --color-light-muted: #8C7A6B;
-  --color-light-border: #E5E0D8;
+  --color-light-text: #162A1E;
+  --color-light-muted: #536B5C;
+  --color-light-border: #D5E3DA;
 
-  /* Brand colors */
-  --color-brand-orange: #EA580C;
-  --color-brand-yellow: #EAB308;
-  --color-brand-brown: #78350F;
+  /* Christmas Brand colors (Vermelho Natal, Dourado Estrela e Verde Pinheiro) */
+  --color-brand-orange: #D42426;
+  --color-brand-yellow: #D97706;
+  --color-brand-brown: #14532D;
+  --color-brand-green: #15803D;
 
   /* Font */
   --font-sans: 'Inter', sans-serif;
@@ -57,11 +58,73 @@
   }
 
   .glass-card {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(20, 83, 45, 0.22);
     border-radius: 1rem;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05); /* Lighter shadow for light theme */
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+  }
+
+  /* Camadas 3D para o fio de Pisca-Pisca passar por trás e pela frente da caixa */
+  .pisca-box-3d {
+    position: relative;
+    isolation: isolate;
+    overflow: visible !important;
+  }
+
+  .pisca-box-3d > *:not(.pisca-wire-layer) {
+    position: relative;
+    z-index: 10;
+  }
+
+  @keyframes piscaTwinkleA {
+    0%, 100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px currentColor) brightness(1.2);
+    }
+    50% {
+      opacity: 0.28;
+      filter: drop-shadow(0 0 1px currentColor) brightness(0.8);
+    }
+  }
+
+  @keyframes piscaTwinkleB {
+    0%, 100% {
+      opacity: 0.3;
+      filter: drop-shadow(0 0 1px currentColor) brightness(0.8);
+    }
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px currentColor) brightness(1.25);
+    }
+  }
+
+  @keyframes piscaTwinkleC {
+    0%, 100% {
+      opacity: 0.85;
+      filter: drop-shadow(0 0 4px currentColor);
+    }
+    33% {
+      opacity: 0.25;
+      filter: none;
+    }
+    66% {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px currentColor) brightness(1.3);
+    }
+  }
+
+  .pisca-bulb-1 {
+    animation: piscaTwinkleA 1.35s ease-in-out infinite;
+  }
+  .pisca-bulb-2 {
+    animation: piscaTwinkleB 1.35s ease-in-out infinite;
+  }
+  .pisca-bulb-3 {
+    animation: piscaTwinkleC 1.7s ease-in-out infinite;
+  }
+  .pisca-bulb-4 {
+    animation: piscaTwinkleA 1.5s ease-in-out 0.45s infinite;
   }
 
   .btn-primary {
