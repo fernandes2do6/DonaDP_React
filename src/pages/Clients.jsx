@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import ClientDetail from '../components/ClientDetail';
 import { useData } from '../contexts/DataContext';
 import { Plus, MagnifyingGlass, PencilSimple, Trash, WhatsappLogo, Eye, SortAscending, Clock } from 'phosphor-react';
@@ -16,6 +17,13 @@ const Clients = () => {
     const [editingClient, setEditingClient] = useState(null);
     const [selectedClients, setSelectedClients] = useState(new Set());
     const [viewingClient, setViewingClient] = useState(null);
+    const location = useLocation();
+    const [prevReset, setPrevReset] = useState(location.state?.resetClient);
+
+    if (location.state?.resetClient !== prevReset) {
+        setPrevReset(location.state?.resetClient);
+        setViewingClient(null);
+    }
 
     const safeClients = Array.isArray(clientes) ? clientes : [];
     const filteredClients = safeClients.filter(c =>

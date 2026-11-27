@@ -14,6 +14,7 @@ export const DataProvider = ({ children }) => {
     const [financeiro, setFinanceiro] = useState([]);
     const [pgos, setPgos] = useState([]); // NEW: Payment Groups
     const [saldos, setSaldos] = useState([]); // NEW: Saldos/Recebimentos Avulsos
+    const [activeClient, setActiveClient] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -63,6 +64,8 @@ export const DataProvider = ({ children }) => {
         financeiro,
         pgos, // NEW
         saldos,
+        activeClient,
+        setActiveClient,
         loading
     };
 

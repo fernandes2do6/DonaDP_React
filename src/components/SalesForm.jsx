@@ -63,8 +63,13 @@ const SalesForm = ({ saleToEdit, onClose, defaultClient }) => {
                 status: saleToEdit.status || 'Pendente',
                 dataPago: saleToEdit.dataPago || ''
             });
+        } else if (defaultClient !== undefined) {
+            setFormData(prev => ({
+                ...prev,
+                cliente: (defaultClient || '').trim()
+            }));
         }
-    }, [saleToEdit]);
+    }, [saleToEdit, defaultClient]);
 
     // Cost Calculation Logic
     useEffect(() => {

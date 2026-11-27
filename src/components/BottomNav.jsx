@@ -23,8 +23,10 @@ const BottomNav = () => {
                         onClick={() => {
                             if (item.path === '/sales') {
                                 navigate(item.path, { state: { resetMenu: Date.now() } });
+                            } else if (item.path === '/clients') {
+                                navigate(item.path, { state: { resetClient: Date.now() } });
                             } else {
-                                navigate(item.path);
+                                navigate(item.path, { state: { resetView: Date.now() } });
                             }
                         }}
                         className={`flex flex-col items-center justify-center w-full h-full transition-all duration-300 ${isActive ? 'text-brand-orange' : 'text-light-muted hover:text-dark-text'}`}

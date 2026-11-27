@@ -26,6 +26,7 @@ const Sales = () => {
     useEffect(() => {
         if (location.state?.resetMenu) {
             setActiveModule('menu');
+            setViewingClient(null);
         }
     }, [location.state?.resetMenu]);
 

@@ -10,7 +10,7 @@ import SalesForm from './SalesForm';
 import ClientForm from './ClientForm';
 
 const ClientDetail = ({ client, onClose }) => {
-    const { vendas, financeiro, clientes, saldos } = useData();
+    const { vendas, financeiro, clientes, saldos, setActiveClient } = useData();
     const [showLinkModal, setShowLinkModal] = useState(false);
     const [searchUnlinked, setSearchUnlinked] = useState('');
     const [selectedToLink, setSelectedToLink] = useState(new Set());
@@ -28,9 +28,6 @@ const ClientDetail = ({ client, onClose }) => {
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [editingSale, setEditingSale] = useState(null);
 
-    // New sale state
-    const [isNewSaleModalOpen, setIsNewSaleModalOpen] = useState(false);
-
     // Saldo state
     const [showSaldoModal, setShowSaldoModal] = useState(false);
     const [saldoData, setSaldoData] = useState(getLocalISODate());
@@ -44,16 +41,29 @@ const ClientDetail = ({ client, onClose }) => {
     const [previewImage, setPreviewImage] = useState(null);
     const fileInputRef = useRef(null);
 
+    // Live binding from Context so edits cascade immediately
+    const liveClient = client ? (clientes?.find(c => c.id === client.id) || client) : null;
+
     // Lock body scroll
     useEffect(() => {
         document.body.style.overflow = 'hidden';
         return () => { document.body.style.overflow = 'unset'; };
     }, []);
 
-    if (!client) return null;
+    // Sync active client to global Layout FAB while in ClientDetail
+    useEffect(() => {
+        if (liveClient) {
+            setActiveClient(liveClient);
+        } else {
+            setActiveClient(null);
+        }
+    }, [liveClient, setActiveClient]);
 
-    // Live binding from Context so edits cascade immediately
-    const liveClient = clientes?.find(c => c.id === client.id) || client;
+    useEffect(() => {
+        return () => setActiveClient(null);
+    }, [setActiveClient]);
+
+    if (!client) return null;
 
     const phone = liveClient.whatsapp || liveClient.telefone || '';
     const hasWhatsApp = phone && phone !== '(00) 00000-0000';
@@ -809,19 +819,6 @@ const ClientDetail = ({ client, onClose }) => {
                 </GlassCard>
             </div>
 
-            {/* Actions: Nova Venda */}
-            <div className="absolute bottom-0 left-0 right-0 p-4 pt-12 bg-linear-to-t from-dark-bg via-dark-bg/90 to-transparent z-40 pointer-events-none">
-                <div className="flex justify-center w-full max-w-md mx-auto pointer-events-auto pb-2">
-                    <button
-                        onClick={() => setIsNewSaleModalOpen(true)}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-brand-orange text-white rounded-xl shadow-lg shadow-brand-orange/40 hover:bg-brand-orange/90 hover:scale-105 active:scale-95 transition-all font-semibold text-sm"
-                    >
-                        <Plus size={18} weight="bold" />
-                        Nova Venda
-                    </button>
-                </div>
-            </div>
-
             {/* Link Sales Sub-Modal */}
             {showLinkModal && (
                 <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center p-4">
@@ -923,14 +920,6 @@ const ClientDetail = ({ client, onClose }) => {
                 <SalesForm
                     saleToEdit={editingSale}
                     onClose={() => setIsEditModalOpen(false)}
-                />
-            </Modal>
-
-            {/* New Sale Modal */}
-            <Modal isOpen={isNewSaleModalOpen} onClose={() => setIsNewSaleModalOpen(false)} title={`Nova Venda - ${clientName}`}>
-                <SalesForm
-                    defaultClient={clientName}
-                    onClose={() => setIsNewSaleModalOpen(false)}
                 />
             </Modal>
 

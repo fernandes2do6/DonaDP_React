@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useData } from '../contexts/DataContext';
 import BottomNav from './BottomNav';
 import AutumnLeaves from './AutumnLeaves';
 import TopBarChristmasLights from './ChristmasLightsWrapper';
@@ -14,38 +15,53 @@ const Layout = ({ children }) => {
     const [menuOpen, setMenuOpen] = useState(false);
     const [chatOpen, setChatOpen] = useState(false);
     const [activeModal, setActiveModal] = useState(null); // 'sale' | 'client' | 'product' | null
+    const { activeClient } = useData();
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Determine FAB configuration and modal title based on current active tab
+    const activeClientName = (activeClient?.nome || '').trim();
+
+    // Determine FAB configuration and modal title based on current active tab / client area
     const getFabConfig = () => {
+        if (activeClient && activeClientName) {
+            return {
+                type: 'sale',
+                label: `Nova Venda • ${activeClientName}`,
+                modalTitle: `Nova Venda - ${activeClientName}`,
+                defaultClient: activeClientName
+            };
+        }
         const path = location.pathname;
         if (path === '/clients') {
             return {
                 type: 'client',
                 label: 'Novo Cliente',
-                modalTitle: 'Novo Cliente'
+                modalTitle: 'Novo Cliente',
+                defaultClient: ''
             };
         }
         if (path === '/products') {
             return {
                 type: 'product',
                 label: 'Novo Ciclo',
-                modalTitle: 'Novo Ciclo / Marca'
+                modalTitle: 'Novo Ciclo / Marca',
+                defaultClient: ''
             };
         }
         if (path === '/sales') {
             return {
                 type: 'sale',
                 label: 'Nova Venda',
-                modalTitle: 'Nova Venda'
+                modalTitle: 'Nova Venda',
+                defaultClient: ''
             };
         }
         // Default for '/' (Início) and other routes
         return {
             type: 'sale',
             label: 'Nova Venda',
-            modalTitle: 'Nova Venda'
+            modalTitle: 'Nova Venda',
+            defaultClient: ''
         };
     };
 
@@ -128,23 +144,26 @@ const Layout = ({ children }) => {
                 {children}
             </main>
 
-            {/* Botão Flutuante (FAB) Contextual por Aba */}
+            {/* Botão Flutuante (FAB) Contextual por Aba / Área do Cliente */}
             <button
                 onClick={() => setActiveModal(fabConfig.type)}
-                className="fixed bottom-24 right-5 z-40 h-13 px-4 rounded-full bg-gradient-to-r from-brand-orange to-brand-green text-white shadow-xl shadow-brand-orange/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group font-semibold text-sm cursor-pointer"
+                className="fixed bottom-24 right-5 z-40 h-13 px-4 max-w-[calc(100vw-2.5rem)] rounded-full bg-gradient-to-r from-brand-orange to-brand-green text-white shadow-xl shadow-brand-orange/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 group font-semibold text-sm cursor-pointer"
                 title={fabConfig.label}
             >
-                <Plus size={22} weight="bold" className="group-hover:rotate-90 transition-transform duration-200" />
-                <span className="font-bold tracking-wide">{fabConfig.label}</span>
+                <Plus size={22} weight="bold" className="shrink-0 group-hover:rotate-90 transition-transform duration-200" />
+                <span className="font-bold tracking-wide truncate">{fabConfig.label}</span>
             </button>
 
             {/* Modais Globais de Cadastro Rápido via FAB */}
             <Modal
                 isOpen={activeModal === 'sale'}
                 onClose={() => setActiveModal(null)}
-                title="Nova Venda"
+                title={fabConfig.modalTitle || 'Nova Venda'}
             >
-                <SalesForm onClose={() => setActiveModal(null)} />
+                <SalesForm
+                    defaultClient={fabConfig.defaultClient}
+                    onClose={() => setActiveModal(null)}
+                />
             </Modal>
 
             <Modal

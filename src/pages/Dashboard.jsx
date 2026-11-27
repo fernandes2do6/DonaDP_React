@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
 import { parseCurrency, formatCurrency, getLocalISODate, generateBillingMessage } from '../utils/formatters';
 import { CloudArrowUp, TrendUp, TrendDown, Wallet, CoinVertical, WhatsappLogo } from 'phosphor-react';
@@ -93,6 +94,13 @@ const Dashboard = () => {
     const { vendas, clientes, loading } = useData();
     const [selectedBrands, setSelectedBrands] = useState([]);
     const [viewingClient, setViewingClient] = useState(null);
+    const location = useLocation();
+    const [prevReset, setPrevReset] = useState(location.state?.resetView);
+
+    if (location.state?.resetView !== prevReset) {
+        setPrevReset(location.state?.resetView);
+        setViewingClient(null);
+    }
 
     const handleViewClient = (clientName) => {
         if (!clientName) return;
